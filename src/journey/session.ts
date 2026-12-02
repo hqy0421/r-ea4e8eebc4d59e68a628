@@ -42,3 +42,26 @@ export function resume(region: Region, network: Network, guidance: Guidance,
     destination: guidance.destination, profile, observations: forRegion(records, region), at,
   });
 }
+
+// Round-trip planning and phase state machine live in ./roundtrip; re-exported
+// here so journey callers have a single entry point.
+export {
+  planRoundTrip,
+  canStartRoundTrip,
+  startRoundTrip,
+  beginRoundTrip,
+  switchToReturn,
+  relocateRoundTrip,
+  roundTripRelocate,
+  isAtPlace,
+  roundTripVerdict,
+} from './roundtrip';
+export type {
+  RoundTripPlan,
+  RoundTripLeg,
+  RoundTripLegKey,
+  RoundTripStatus,
+  RoundTripPhase,
+  RoundTripGuidance,
+  RoundTripSession,
+} from './roundtrip';
